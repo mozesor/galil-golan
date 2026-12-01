@@ -108,6 +108,17 @@ TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:manual-cup-r4@galil-golan-darom
+DTSTAMP:20260101T000000Z
+SUMMARY:🏆 גביע: גליל גולן דרום נגד הפועל תא א
+ יתי תמיר (חוץ) | מועד משוער
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+DESCRIPTION:גביע\, סיבוב ד\nמועד משוער: השעה טרם 
+ פורסמה והיום עוד יכול לזוז. היומן יתעדכן 
+ לבד
+END:VEVENT
+BEGIN:VEVENT
 UID:6acc331a9878872a9639eb56@galil-golan-darom
 DTSTAMP:20260101T000000Z
 SUMMARY:⚽ גליל גולן דרום נגד מרום הגליל (חוץ) 
