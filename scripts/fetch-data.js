@@ -236,8 +236,24 @@ async function main() {
       }
       const prevCup = (previous0?.cup?.games || []).filter((g) => !g.manual);
       if (!cg.length && prevCup.length) { console.warn("cup came back empty, keeping previous cup games"); cg.push(...prevCup); }
-      const prevAll = previous0?.cup?.all || [];
+      const prevAll = (previous0?.cup?.all || []).filter((g) => !g.manual);
       if (!all.length && prevAll.length) { console.warn("cup (all games) came back empty, keeping previous list"); all.push(...prevAll); }
+      // 01/12/2026: a whole draw typed in by hand (overrides.cupAllManual[<round>] = {roundName, date, pairs: [[homePid, awayPid], ...]}),
+      // shown in "all cup games" until ONE publishes that round. Names come from the teams' earlier cup games (by IFA number).
+      try {
+        const man = JSON.parse(await fs.readFile(path.join(ROOT, "overrides.json"), "utf8"))?.cupAllManual || {};
+        const nameByPid = new Map(); for (const g of all) for (const t of [g.home, g.away]) nameByPid.set(t.pid, t.name);
+        for (const [rd, m] of Object.entries(man)) {
+          const r = Number(rd);
+          if (!m?.date || !Array.isArray(m.pairs) || all.some((g) => g.round === r)) continue;
+          for (const [hp, ap] of m.pairs) {
+            const side = (pid) => ({ pid, name: nameByPid.get(pid) || String(pid), goals: null });
+            const mineHere = hp === MY_PID || ap === MY_PID;
+            all.push({ id: mineHere ? `manual-cup-r${r}` : `manual-cup-r${r}-${hp}-${ap}`, date: new Date(`${m.date}T00:00:00+02:00`).toISOString(), round: r, roundName: m.roundName || `סיבוב ${r}`, home: side(hp), away: side(ap), manual: true });
+          }
+          console.log(`cup: round ${r} draw added by hand (${m.pairs.length} games) until ONE publishes it`);
+        }
+      } catch (e) { console.warn("cup manual draw:", String(e)); }
       // Official cup results from the IFA page. The IFA blocks GitHub, so the home sync (scripts/ha/galil_cup_sync.py)
       // writes them to overrides.cupIfa[<round>] as {"<homePid>-<awayPid>": "h:a[ et h:a][ pk h:a]"}; "" = no official result yet.
       // The IFA wins over ONE (ONE is sometimes days late or typed by hand); a result ONE shows that the IFA has not confirmed is flagged.
