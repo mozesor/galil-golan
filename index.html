@@ -173,6 +173,9 @@ svg{display:block}
 .opp .mark{--s:96px;border-width:3px}
 .opp .who{min-width:0;flex:1}
 .opp .pre{font-size:14px;font-weight:500;color:var(--muted)}
+.opp.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.opp.tap:active{transform:scale(.98)}
+.opp .more{margin-inline-start:8px;font-weight:700;color:var(--accent,#1E56C8)}
 .fit{word-break:keep-all;overflow-wrap:normal;hyphens:none;text-wrap:balance;unicode-bidi:isolate}
 .opp .name{font-family:var(--display);font-weight:700;font-size:56px;line-height:.92}
 .chalk{height:0;border-top:2px dashed var(--chalk);margin:18px 0 14px}
@@ -689,7 +692,7 @@ function renderHome(){
       : `${shareWide}${icsBtn}${v.waze?`<a class="btn sq press" href="${esc(v.waze)}" target="_blank" rel="noopener" aria-label="ניווט למגרש">${ICONS.pin}</a>`:(next.cup?`<button class="btn sq press" data-act="game" data-id="${esc(next.id)}" aria-label="פרטי המשחק">${ICONS.info}</button>`:`<button class="btn sq press" data-act="opp" data-id="${esc(opp.id)}" aria-label="על היריבה">${ICONS.info}</button>`)}`;
     html+=`<div class="hero">
       <div class="hero-top rise" style="--i:0"><span class="eyebrow"><b>${next.cup?"משחק גביע":"המשחק הבא"}</b>${next.cup?esc(heb(next.roundName||"")):`מחזור ${next.round}`}</span>${stamp}</div>
-      <div class="opp rise" style="--i:1">${next.cup&&!oppRow?`<div class="mark rank" aria-label="משחק גביע"><small class="na">גביע</small></div>`:rankBox(oppRow)}<div class="who"><div class="pre">${home?"מארחים את":"נוסעים אל"}</div><div class="name fit" data-fit="56" data-min="34">${esc(shortName(opp.name))}</div></div></div>
+      <div class="opp tap rise" style="--i:1" role="button" tabindex="0" ${next.cup?`data-act="game" data-id="${esc(next.id)}"`:`data-act="opp" data-id="${esc(opp.id)}"`} aria-label="על היריבה">${next.cup&&!oppRow?`<div class="mark rank" aria-label="משחק גביע"><small class="na">גביע</small></div>`:rankBox(oppRow)}<div class="who"><div class="pre">${home?"מארחים את":"נוסעים אל"}<span class="more">על היריבה ‹</span></div><div class="name fit" data-fit="56" data-min="34">${esc(shortName(opp.name))}</div></div></div>
       <div class="chalk"></div>
       <div class="details rise" style="--i:1">
         <div><div class="when">${today?"היום, ":""}${esc(longDate(t.date))}${t.est?` <span class="est">מועד משוער</span>`:""}</div><div class="where">${ICONS.pin}<span class="iso">${home?"משחק בית":"משחק חוץ"}${v.venue?" · "+esc(v.venue):""}</span></div></div>
