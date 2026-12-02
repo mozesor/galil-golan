@@ -319,6 +319,7 @@ svg{display:block}
 .cg .sc{font-family:var(--num);font-weight:700;font-size:12px;line-height:1;min-width:48px;text-align:center}
 .cg .sc.tb{font-family:var(--body);font-weight:600;font-size:13px;color:var(--muted)}
 .cg .sc small{display:block;font-family:var(--body);font-weight:600;font-size:10px;line-height:1.2;color:var(--muted);margin-top:3px;white-space:nowrap}
+html,body{overflow-x:clip}
 .rounds{display:flex;gap:6px;overflow-x:auto;padding:2px 16px 12px;margin:0 -16px;scroll-snap-type:x proximity;scrollbar-width:none}
 .rounds[hidden]{display:none}
 .rounds::-webkit-scrollbar{display:none}
@@ -960,21 +961,44 @@ function renderGames(first){
     body.innerHTML=DATA.games.filter(g=>g.round===state.round).sort((a,b)=>a.date.localeCompare(b.date)).map((g,i)=>ticket(g,i,null)).join("");
   }
 }
-/* swipe sideways on the games list to move between rounds (RTL: finger to the right = next round) */
+/* swipe sideways on the games list to move between rounds (RTL: finger to the right = next round).
+   The list follows the finger, flies out, and the next round slides in from the other side. */
 (()=>{
-  const body=$("#gamesBody"); let x0=0,y0=0,t0=0,on=false;
-  body.addEventListener("touchstart",e=>{ on=e.touches.length===1&&state.gamesMode!==0&&!e.target.closest(".rounds,#roundsBar"); if(!on) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=performance.now(); },{passive:true});
-  body.addEventListener("touchend",e=>{
-    if(!on||!DATA) return; on=false; const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8||performance.now()-t0>800) return;
-    const step=dx>0?1:-1, cup=state.gamesMode===2;
-    const rounds=[...new Set((cup?CUPALL:DATA.games).map(g=>g.round))].sort((a,b)=>a-b);
-    const i=rounds.indexOf(cup?state.cupRound:state.round), r=rounds[i+step]; if(i<0||r===undefined) return;
-    const strip=cup?$("#gamesBody .rounds"):null, top=strip?.getBoundingClientRect().top;
+  const body=$("#gamesBody"); let x0=0,y0=0,t0=0,on=false,lock=0,dx=0,el=null,can=[false,false];
+  const W=()=>body.clientWidth||innerWidth||360;
+  const pane=()=>state.gamesMode===2?$("#gamesBody .cgList"):body;
+  const info=()=>{ const cup=state.gamesMode===2,rounds=[...new Set((cup?CUPALL:DATA.games).map(g=>g.round))].sort((a,b)=>a-b); return {cup,rounds,i:rounds.indexOf(cup?state.cupRound:state.round)}; };
+  const set=(n,x,o,tr)=>{ n.style.transition=tr||"none"; n.style.transform=x?`translateX(${x}px)`:""; n.style.opacity=o===1?"":String(o); };
+  const ease="transform .26s cubic-bezier(.2,.8,.2,1),opacity .26s";
+  const tidy=n=>setTimeout(()=>{ if(n.isConnected&&!on){ n.style.transition=""; n.style.willChange=""; } },320);
+  function go(step){
+    const {cup,rounds,i}=info(), r=rounds[i+step]; if(r===undefined) return;
+    const top=cup?$("#gamesBody .rounds")?.getBoundingClientRect().top:undefined;
     if(cup) state.cupRound=r; else state.round=r; renderGames(false);
     if(cup){ const nb=$("#gamesBody .rounds"); if(nb&&top!==undefined) scrollBy({top:nb.getBoundingClientRect().top-top,behavior:"instant"}); nb?.querySelector('[aria-selected="true"]')?.scrollIntoView({inline:"center",block:"nearest",behavior:"instant"}); }
-    if(!REDUCED) body.animate([{transform:`translateX(${step*-28}px)`,opacity:.3},{transform:"none",opacity:1}],{duration:220,easing:"cubic-bezier(.2,.8,.2,1)"});
+    const np=pane(); if(!np||REDUCED) return;
+    set(np,-step*W()*.45,0); void np.offsetWidth; set(np,0,1,ease); tidy(np);
+  }
+  body.addEventListener("touchstart",e=>{
+    on=!!DATA&&e.touches.length===1&&state.gamesMode!==0&&!e.target.closest(".rounds,#roundsBar")&&(state.gamesMode!==2||!!e.target.closest(".cgList"));
+    if(!on) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=performance.now(); lock=0; dx=0; el=pane();
+    const {rounds,i}=info(); can=[i>0,i>=0&&i<rounds.length-1];
   },{passive:true});
+  body.addEventListener("touchmove",e=>{
+    if(!on||!el) return; const ddx=e.touches[0].clientX-x0,ddy=e.touches[0].clientY-y0;
+    if(!lock){ if(Math.abs(ddx)<8&&Math.abs(ddy)<8) return; lock=Math.abs(ddx)>Math.abs(ddy)*1.2?1:-1; if(lock===1) el.style.willChange="transform,opacity"; }
+    if(lock!==1) return; e.preventDefault(); dx=ddx;
+    const x=(dx>0?can[1]:can[0])?dx:dx/3; if(!REDUCED) set(el,x,1-Math.min(.6,Math.abs(x)/W()));
+  },{passive:false});
+  const end=()=>{
+    if(!on) return; on=false; if(lock!==1||!el) return;
+    const n=el, step=dx>0?1:-1, ok=dx>0?can[1]:can[0], v=Math.abs(dx)/Math.max(1,performance.now()-t0);
+    if(!ok||(Math.abs(dx)<W()*.22&&v<.35)){ set(n,0,1,ease); tidy(n); return; }
+    if(REDUCED){ go(step); return; }
+    set(n,step*W(),0,"transform .16s ease-in,opacity .16s"); setTimeout(()=>{ if(n===body) set(n,0,1); go(step); },160);
+  };
+  body.addEventListener("touchend",end,{passive:true});
+  body.addEventListener("touchcancel",()=>{ dx=0; end(); },{passive:true});
 })();
 
 /* ---------- cup ---------- */
