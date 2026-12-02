@@ -960,6 +960,22 @@ function renderGames(first){
     body.innerHTML=DATA.games.filter(g=>g.round===state.round).sort((a,b)=>a.date.localeCompare(b.date)).map((g,i)=>ticket(g,i,null)).join("");
   }
 }
+/* swipe sideways on the games list to move between rounds (RTL: finger to the right = next round) */
+(()=>{
+  const body=$("#gamesBody"); let x0=0,y0=0,t0=0,on=false;
+  body.addEventListener("touchstart",e=>{ on=e.touches.length===1&&state.gamesMode!==0&&!e.target.closest(".rounds,#roundsBar"); if(!on) return; x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=performance.now(); },{passive:true});
+  body.addEventListener("touchend",e=>{
+    if(!on||!DATA) return; on=false; const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8||performance.now()-t0>800) return;
+    const step=dx>0?1:-1, cup=state.gamesMode===2;
+    const rounds=[...new Set((cup?CUPALL:DATA.games).map(g=>g.round))].sort((a,b)=>a-b);
+    const i=rounds.indexOf(cup?state.cupRound:state.round), r=rounds[i+step]; if(i<0||r===undefined) return;
+    const strip=cup?$("#gamesBody .rounds"):null, top=strip?.getBoundingClientRect().top;
+    if(cup) state.cupRound=r; else state.round=r; renderGames(false);
+    if(cup){ const nb=$("#gamesBody .rounds"); if(nb&&top!==undefined) scrollBy({top:nb.getBoundingClientRect().top-top,behavior:"instant"}); nb?.querySelector('[aria-selected="true"]')?.scrollIntoView({inline:"center",block:"nearest",behavior:"instant"}); }
+    if(!REDUCED) body.animate([{transform:`translateX(${step*-28}px)`,opacity:.3},{transform:"none",opacity:1}],{duration:220,easing:"cubic-bezier(.2,.8,.2,1)"});
+  },{passive:true});
+})();
 
 /* ---------- cup ---------- */
 const cupShortName=()=>{ const n=heb(DATA.cup?.name||"גביע"); return n.replace(/\s+ע״?ש.*$/,"")||n; };
