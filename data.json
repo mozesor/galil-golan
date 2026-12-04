@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 6
   },
-  "fetchedAt": "2026-12-03T12:18:27.296Z",
+  "fetchedAt": "2026-12-04T12:23:25.082Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -629,42 +629,6 @@
         "pid": 8356,
         "name": "הפועל עכו 2",
         "goals": 1
-      }
-    },
-    {
-      "id": "6acc331a9878872a9639eb50",
-      "date": "2026-12-05T08:30:00.000Z",
-      "round": 6,
-      "finished": false,
-      "home": {
-        "id": "68ccd70a1b7b720e589fa019",
-        "pid": 6639,
-        "name": "הפועל מטה אשר 2",
-        "goals": null
-      },
-      "away": {
-        "id": "68b5d99c1348fa686c13b864",
-        "pid": 4180,
-        "name": "איחוד הפועל ביר אל מכסור",
-        "goals": null
-      }
-    },
-    {
-      "id": "6acc331a9878872a9639eb49",
-      "date": "2026-12-05T12:00:00.000Z",
-      "round": 6,
-      "finished": false,
-      "home": {
-        "id": "6ab9c8e2068ef07a1cafbba4",
-        "pid": 2029,
-        "name": "הפ' רמות מנשה מגידו 2",
-        "goals": null
-      },
-      "away": {
-        "id": "68ccd7081b7b720e589f9f0f",
-        "pid": 5822,
-        "name": "הפ' בני אעבלין",
-        "goals": null
       }
     },
     {
