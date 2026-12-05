@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: update-data
@@ -28,6 +29,7 @@ jobs:
         with:
           node-version: "20"
       - name: Fetch from ONE
+        id: fetch
         working-directory: scripts
         run: node fetch-data.js
       # 20/11/2026: commit first, notify after, so a parent never gets a push for data the site does not show yet
@@ -63,3 +65,16 @@ jobs:
         env:
           PUSH_SECRET: ${{ secrets.PUSH_SECRET }}
         run: node notify.js
+      # 05/12/2026: ONE did not answer in this run. One miss is normal (no email); six runs in a row is a real outage, so fail
+      - name: ONE unreachable
+        if: steps.fetch.outputs.one_down == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=0
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/update-data.yml/runs?status=completed&per_page=5" -q '.workflow_runs[].id'); do
+            c=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" -q '[.jobs[].steps[] | select(.name=="ONE unreachable" and .conclusion=="success")] | length' || echo 0)
+            [ "$c" = "1" ] && n=$((n+1))
+          done
+          echo "ONE was also unreachable in $n of the last 5 runs"
+          if [ "$n" -ge 5 ]; then echo "::error::ONE has been unreachable for 6 runs in a row"; exit 1; fi

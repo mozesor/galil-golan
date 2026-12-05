@@ -369,7 +369,14 @@ async function main() {
   await buildIcs();
 }
 
-main().catch((e) => {
+main().catch(async (e) => {
   console.error("fetch failed:", e);
+  // 05/12/2026: ONE not answering (timeout / 5xx) is a passing hiccup: the next run is minutes away and the site keeps the
+  // last good data.json. On GitHub we flag it and end the step cleanly, so no "run failed" email goes out; the workflow's
+  // last step fails the run only when ONE has been down for several runs in a row. Any other error still fails at once.
+  const network = e?.name === "TimeoutError" || e?.name === "AbortError" || /fetch failed|^HTTP (5\d\d|429)/.test(String(e?.message || "")) || !!e?.cause?.code;
+  if (network && process.env.GITHUB_OUTPUT) {
+    try { await fs.appendFile(process.env.GITHUB_OUTPUT, "one_down=1\n"); console.warn("ONE unreachable: skipping this run"); process.exit(0); } catch {}
+  }
   process.exit(1);
 });
