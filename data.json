@@ -13,10 +13,10 @@
   },
   "league": {
     "id": 1247,
-    "name": "ליגת ילדים ב' מפרץ",
-    "currentRound": 4
+    "name": "ליגת ילדים ב׳ מפרץ",
+    "currentRound": null
   },
-  "fetchedAt": "2026-12-07T02:49:22.099Z",
+  "fetchedAt": "2026-12-07T09:03:22.072Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
