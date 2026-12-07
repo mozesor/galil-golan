@@ -14,9 +14,9 @@
   "league": {
     "id": 1247,
     "name": "ליגת ילדים ב' מפרץ",
-    "currentRound": 5
+    "currentRound": 4
   },
-  "fetchedAt": "2026-12-06T12:33:24.223Z",
+  "fetchedAt": "2026-12-07T02:49:22.099Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -629,42 +629,6 @@
         "pid": 8356,
         "name": "הפועל עכו 2",
         "goals": 1
-      }
-    },
-    {
-      "id": "6acc331a9878872a9639eb3b",
-      "date": "2026-12-07T11:30:00.000Z",
-      "round": 5,
-      "finished": false,
-      "home": {
-        "id": "6acc331a9878872a9639eaff",
-        "pid": 8403,
-        "name": "מ.ס. קרית חיים צו פיוס",
-        "goals": null
-      },
-      "away": {
-        "id": "6ab9c8e2068ef07a1cafbba4",
-        "pid": 2029,
-        "name": "הפ' רמות מנשה מגידו 2",
-        "goals": null
-      }
-    },
-    {
-      "id": "6acc331a9878872a9639eb4e",
-      "date": "2026-12-07T15:00:00.000Z",
-      "round": 6,
-      "finished": false,
-      "home": {
-        "id": "68b5d99c1348fa686c13b7df",
-        "pid": 7575,
-        "name": "הפועל עירוני כרמיאל 2 צו פיוס",
-        "goals": null
-      },
-      "away": {
-        "id": "68b5d99c1348fa686c13b831",
-        "pid": 8483,
-        "name": "מועדון הכדורגל מרום הגליל צו פיוס",
-        "goals": null
       }
     },
     {
@@ -8214,22 +8178,6 @@
         }
       },
       {
-        "id": "6b100d1d39d5a8649114ee8a",
-        "date": "2026-12-11T22:00:00.000Z",
-        "round": 4,
-        "roundName": "סיבוב ד",
-        "home": {
-          "pid": 3502,
-          "name": "איחוד צעירי איכסל סמיר",
-          "goals": null
-        },
-        "away": {
-          "pid": 1034,
-          "name": "מכבי תא",
-          "goals": null
-        }
-      },
-      {
         "id": "6b100d1d39d5a8649114ee8b",
         "date": "2026-12-11T22:00:00.000Z",
         "round": 4,
@@ -8450,6 +8398,22 @@
         "away": {
           "pid": 4997,
           "name": "מכבי ע. כפר יונה צו פיוס",
+          "goals": null
+        }
+      },
+      {
+        "id": "6b100d1d39d5a8649114ee8a",
+        "date": "2026-12-12T12:00:00.000Z",
+        "round": 4,
+        "roundName": "סיבוב ד",
+        "home": {
+          "pid": 3502,
+          "name": "איחוד צעירי איכסל סמיר",
+          "goals": null
+        },
+        "away": {
+          "pid": 1034,
+          "name": "מכבי תא",
           "goals": null
         }
       }
