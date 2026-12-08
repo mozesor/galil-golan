@@ -325,6 +325,8 @@ html,body{overflow-x:clip}
 .rounds::-webkit-scrollbar{display:none}
 .rounds button{flex:none;height:44px;padding:0 14px;border:2px solid var(--line-strong);font-weight:600;font-size:14px;color:var(--muted);scroll-snap-align:center;background:var(--surface)}
 .rounds button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dayH{font-weight:700;font-size:15px;color:var(--muted);margin:18px 0 8px}
+.dayH:first-child{margin-top:0}
 
 /* ---------- table ---------- */
 .tbl{width:100%;border-collapse:collapse;font-size:15px}
@@ -677,6 +679,14 @@ if(/Android/.test(navigator.userAgent)) $("#subscribe").target="_blank";
 
 /* ---------- home ---------- */
 let cdTimer=null;
+/* home, at the bottom: the other teams' coming league games (ours are already above), in date order whatever the round */
+const SOON_DAYS=7;
+function soonHtml(){
+  const now=Date.now(),end=now+SOON_DAYS*86400000,today=todayIso(),tom=isoOf(new Date(now+86400000)); let last="";
+  return DATA.games.filter(g=>!mine(g)&&!played(g)&&expiresAt(g)>now&&gameTime(g).date.getTime()<end).sort((a,b)=>a.date.localeCompare(b.date)).map(g=>{ const t=gameTime(g); let h="";
+    if(t.iso!==last){ last=t.iso; h=`<div class="dayH">${t.iso===today?"היום, ":t.iso===tom?"מחר, ":""}${esc(heDate(t.date,{weekday:"long",day:"numeric",month:"numeric"}))}</div>`; }
+    return h+ticket(g,4,null); }).join("");
+}
 function renderHome(){
   const my=myGames(), next=NEXT, last=[...my].reverse().find(played);
   const tbl=computeTable(), meRow=tbl.find(r=>r.id===ME.id);
@@ -728,6 +738,8 @@ function renderHome(){
     <div class="formRow rise" style="--i:4"><span>כושר אחרון</span>${formStrip(formOf(ME.id))}</div>${CUP.length?`<button class="formRow cupRow rise" style="--i:4;width:100%" data-cup="1"><span>${esc(cupShortName())}</span><span class="cupSt">${esc(cupStatus())}</span></button>`:""}</div>`;
   const upcoming=my.filter(g=>!played(g)&&g!==next&&expiresAt(g)>Date.now()).slice(0,3);
   if(upcoming.length) html+=`<div class="pad"><h2 class="h2 rise" style="--i:4">בהמשך</h2><div class="list">${upcoming.map(g=>ticket(g,4)).join("")}</div></div>`;
+  const soon=soonHtml();
+  if(soon) html+=`<div class="pad"><h2 class="h2 rise" style="--i:4">השבוע בליגה<small>משחקי שאר הקבוצות</small></h2><div class="list">${soon}</div></div>`;
   html+=`<div class="pad" id="pushSlot"></div><div class="pad" id="installSlot"></div>`+tickerHtml();
   $("#homeBody").innerHTML=html;
   fitAll($("#homeBody")); renderInstall(); renderPush(); renderWeather(next); startCountdown(next); armTicker(); armReveal();
