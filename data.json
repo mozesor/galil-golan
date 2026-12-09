@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 4
   },
-  "fetchedAt": "2026-12-09T12:33:25.136Z",
+  "fetchedAt": "2026-12-09T19:51:01.398Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8169,12 +8169,12 @@
         "home": {
           "pid": 1049,
           "name": "מכבי פת מנשה משיח",
-          "goals": null
+          "goals": 5
         },
         "away": {
           "pid": 6932,
           "name": "הפועל רג צפון",
-          "goals": null
+          "goals": 0
         }
       },
       {
