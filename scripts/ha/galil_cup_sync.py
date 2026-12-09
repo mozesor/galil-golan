@@ -149,6 +149,24 @@ def check_orientation(cup_id, round_no, results):
     return True, f"{same} תואמות, {flipped} הפוכות"
 
 
+def check_orientation_any(cup_id, round_no, results):
+    """09/12/2026: at the start of a round ONE has no results yet, so the check above has nothing to compare and the
+    first IFA results of the round were never written. Then check the previous round instead: the results this script
+    already stored for it (overrides.cupIfa) against ONE. Same page, same parser, so a correct previous round means the
+    column order is still right."""
+    ok, why = check_orientation(cup_id, round_no, results)
+    if ok or "אין מספיק" not in why or round_no < 2:
+        return ok, why
+    repo = next((x["repo"] for x in SITES if x["cup"] == cup_id), None)
+    try:
+        ovr = json.loads(http(f"https://raw.githubusercontent.com/{repo}/main/overrides.json", accept="application/json"))
+        prev = (ovr.get("cupIfa") or {}).get(str(round_no - 1)) or {}
+    except Exception as e:  # noqa
+        return False, f"{why}; גם הסיבוב הקודם לא נבדק: {e}"
+    ok2, why2 = check_orientation(cup_id, round_no - 1, prev)
+    return ok2, f"{why}; לפי הסיבוב הקודם: {why2}"
+
+
 def fetch_ifa(cup_id):
     html = http(CUP_URL.format(cup=cup_id))
     RESULTS[cup_id] = parse_results(html)
@@ -398,7 +416,7 @@ def main():
             team_rows = None
             res.setdefault("warnings", []).append(f"{s['name']}: team page: {e}")
         if s["cup"] and s["cup"] not in RESULTS_OK:
-            RESULTS_OK[s["cup"]] = check_orientation(s["cup"], c[0], RESULTS.get(s["cup"]) or {}) if c[0] else (False, "מספר הסיבוב לא נמצא בדף")
+            RESULTS_OK[s["cup"]] = check_orientation_any(s["cup"], c[0], RESULTS.get(s["cup"]) or {}) if c[0] else (False, "מספר הסיבוב לא נמצא בדף")
             if not RESULTS_OK[s["cup"]][0]:
                 res.setdefault("warnings", []).append(f"תוצאות גביע {s['cup']} לא נכתבו: {RESULTS_OK[s['cup']][1]}")
         try:
