@@ -679,12 +679,14 @@ if(/Android/.test(navigator.userAgent)) $("#subscribe").target="_blank";
 
 /* ---------- home ---------- */
 let cdTimer=null;
-/* home, at the bottom: the other teams' coming league games (ours are already above), in date order whatever the round */
-const SOON_DAYS=7;
+/* home, at the bottom: the other teams' league games of this week, Sunday to Saturday (ours are already above), in date
+   order whatever the round. 10/12/2026: played games stay, with their score, until the week turns over on Sunday. */
 function soonHtml(){
-  const now=Date.now(),end=now+SOON_DAYS*86400000,today=todayIso(),tom=isoOf(new Date(now+86400000)); let last="";
-  return DATA.games.filter(g=>!mine(g)&&!played(g)&&expiresAt(g)>now&&gameTime(g).date.getTime()<end).sort((a,b)=>a.date.localeCompare(b.date)).map(g=>{ const t=gameTime(g); let h="";
-    if(t.iso!==last){ last=t.iso; h=`<div class="dayH">${t.iso===today?"היום, ":t.iso===tom?"מחר, ":""}${esc(heDate(t.date,{weekday:"long",day:"numeric",month:"numeric"}))}</div>`; }
+  const today=todayIso(),day=86400000,base=new Date(today+"T12:00:00Z"),dow=base.getUTCDay();
+  const iso=n=>new Date(base.getTime()+n*day).toISOString().slice(0,10);
+  const from=iso(-dow),to=iso(6-dow),tom=iso(1),yest=iso(-1); let last="";
+  return DATA.games.filter(g=>{ if(mine(g)) return false; const d=gameTime(g).iso; return d>=from&&d<=to; }).sort((a,b)=>a.date.localeCompare(b.date)).map(g=>{ const t=gameTime(g); let h="";
+    if(t.iso!==last){ last=t.iso; h=`<div class="dayH">${t.iso===today?"היום, ":t.iso===tom?"מחר, ":t.iso===yest?"אתמול, ":""}${esc(heDate(t.date,{weekday:"long",day:"numeric",month:"numeric"}))}</div>`; }
     return h+ticket(g,4,null); }).join("");
 }
 function renderHome(){
@@ -739,7 +741,7 @@ function renderHome(){
   const upcoming=my.filter(g=>!played(g)&&g!==next&&expiresAt(g)>Date.now()).slice(0,3);
   if(upcoming.length) html+=`<div class="pad"><h2 class="h2 rise" style="--i:4">בהמשך</h2><div class="list">${upcoming.map(g=>ticket(g,4)).join("")}</div></div>`;
   const soon=soonHtml();
-  if(soon) html+=`<div class="pad"><h2 class="h2 rise" style="--i:4">השבוע בליגה<small>משחקי שאר הקבוצות</small></h2><div class="list">${soon}</div></div>`;
+  if(soon) html+=`<div class="pad"><h2 class="h2 rise" style="--i:4">השבוע בליגה<small>משחקי שאר הקבוצות, ראשון עד שבת</small></h2><div class="list">${soon}</div></div>`;
   html+=`<div class="pad" id="pushSlot"></div><div class="pad" id="installSlot"></div>`+tickerHtml();
   $("#homeBody").innerHTML=html;
   fitAll($("#homeBody")); renderInstall(); renderPush(); renderWeather(next); startCountdown(next); armTicker(); armReveal();
