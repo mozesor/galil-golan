@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 4
   },
-  "fetchedAt": "2026-12-09T19:51:01.398Z",
+  "fetchedAt": "2026-12-10T11:18:25.982Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -635,18 +635,18 @@
       "id": "6acc331a9878872a9639eb3e",
       "date": "2026-12-09T10:00:00.000Z",
       "round": 5,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "68b5d99c1348fa686c13b7aa",
         "pid": 5104,
         "name": "מכבי סקציה מעלות תרשיחא צו פיוס",
-        "goals": null
+        "goals": 1
       },
       "away": {
         "id": "68ccd70e1b7b720e589fa325",
         "pid": 5942,
         "name": "מ.ס. כפר קמא",
-        "goals": null
+        "goals": 6
       }
     },
     {
@@ -4329,6 +4329,19 @@
     },
     {
       "rank": 2,
+      "id": "68ccd70e1b7b720e589fa325",
+      "name": "מ.ס. כפר קמא",
+      "games": 4,
+      "wins": 4,
+      "draws": 0,
+      "losses": 0,
+      "gf": 24,
+      "ga": 4,
+      "gd": 20,
+      "points": 12
+    },
+    {
+      "rank": 3,
       "id": "68b5d99c1348fa686c13b80c",
       "name": "ביתר נהריה 2 צו פיוס",
       "games": 5,
@@ -4339,19 +4352,6 @@
       "ga": 12,
       "gd": 15,
       "points": 10
-    },
-    {
-      "rank": 3,
-      "id": "68ccd70e1b7b720e589fa325",
-      "name": "מ.ס. כפר קמא",
-      "games": 3,
-      "wins": 3,
-      "draws": 0,
-      "losses": 0,
-      "gf": 18,
-      "ga": 3,
-      "gd": 15,
-      "points": 9
     },
     {
       "rank": 4,
@@ -4422,13 +4422,13 @@
       "rank": 9,
       "id": "68b5d99c1348fa686c13b7aa",
       "name": "מכבי סקציה מעלות תרשיחא צו פיוס",
-      "games": 3,
+      "games": 4,
       "wins": 2,
       "draws": 0,
-      "losses": 1,
-      "gf": 12,
-      "ga": 10,
-      "gd": 2,
+      "losses": 2,
+      "gf": 13,
+      "ga": 16,
+      "gd": -3,
       "points": 6
     },
     {
