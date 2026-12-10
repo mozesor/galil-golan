@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 5
   },
-  "fetchedAt": "2026-12-10T14:35:36.570Z",
+  "fetchedAt": "2026-12-10T18:48:26.479Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -4591,18 +4591,18 @@
         "id": "6b100d1d39d5a8649114ee8d",
         "date": "2026-12-10T10:00:00.000Z",
         "round": 4,
-        "finished": false,
+        "finished": true,
         "home": {
           "id": "68b5d99c1348fa686c13b839",
           "pid": 2134,
           "name": "הפועל תא איתי תמיר",
-          "goals": null
+          "goals": 10
         },
         "away": {
           "id": "6ab9c8e2068ef07a1cafbb23",
           "pid": 8657,
           "name": "מ.כ.גליל גולן דרום צו פיוס",
-          "goals": null
+          "goals": 0
         },
         "roundName": "סיבוב ד",
         "cup": true
