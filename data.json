@@ -1,10 +1,10 @@
 {
   "rankChange": {
-    "from": 2,
-    "to": 1,
-    "points": 10,
-    "round": 4,
-    "at": "2026-11-13T14:01:51.869Z"
+    "from": 1,
+    "to": 2,
+    "points": 13,
+    "round": 5,
+    "at": "2026-12-11T19:58:25.589Z"
   },
   "me": {
     "id": "6ab9c8e2068ef07a1cafbb23",
@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 4
   },
-  "fetchedAt": "2026-12-11T13:08:25.199Z",
+  "fetchedAt": "2026-12-11T19:58:25.589Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -689,18 +689,18 @@
       "id": "6acc331a9878872a9639eb29",
       "date": "2026-12-11T12:00:00.000Z",
       "round": 4,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "68ccd70e1b7b720e589fa325",
         "pid": 5942,
         "name": "מ.ס. כפר קמא",
-        "goals": null
+        "goals": 4
       },
       "away": {
         "id": "68ccd7081b7b720e589f9f0f",
         "pid": 5822,
         "name": "הפ' בני אעבלין",
-        "goals": null
+        "goals": 1
       }
     },
     {
@@ -4316,6 +4316,19 @@
   "standings": [
     {
       "rank": 1,
+      "id": "68ccd70e1b7b720e589fa325",
+      "name": "מ.ס. כפר קמא",
+      "games": 5,
+      "wins": 5,
+      "draws": 0,
+      "losses": 0,
+      "gf": 28,
+      "ga": 5,
+      "gd": 23,
+      "points": 15
+    },
+    {
+      "rank": 2,
       "id": "6ab9c8e2068ef07a1cafbb23",
       "name": "מ.כ.גליל גולן דרום צו פיוס",
       "games": 5,
@@ -4326,19 +4339,6 @@
       "ga": 10,
       "gd": 23,
       "points": 13
-    },
-    {
-      "rank": 2,
-      "id": "68ccd70e1b7b720e589fa325",
-      "name": "מ.ס. כפר קמא",
-      "games": 4,
-      "wins": 4,
-      "draws": 0,
-      "losses": 0,
-      "gf": 24,
-      "ga": 4,
-      "gd": 20,
-      "points": 12
     },
     {
       "rank": 3,
@@ -4461,13 +4461,13 @@
       "rank": 12,
       "id": "68ccd7081b7b720e589f9f0f",
       "name": "הפ' בני אעבלין",
-      "games": 3,
+      "games": 4,
       "wins": 1,
       "draws": 0,
-      "losses": 2,
-      "gf": 5,
-      "ga": 13,
-      "gd": -8,
+      "losses": 3,
+      "gf": 6,
+      "ga": 17,
+      "gd": -11,
       "points": 3
     },
     {
