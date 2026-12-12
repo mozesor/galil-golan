@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 2
   },
-  "fetchedAt": "2026-12-12T03:10:43.457Z",
+  "fetchedAt": "2026-12-12T10:35:37.183Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8217,12 +8217,12 @@
         "home": {
           "pid": 1117,
           "name": "מכבי חיפה אפרים",
-          "goals": null
+          "goals": 3
         },
         "away": {
           "pid": 1850,
           "name": "מכבי חיפה שמואל",
-          "goals": null
+          "goals": 6
         }
       },
       {
