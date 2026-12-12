@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 2
   },
-  "fetchedAt": "2026-12-12T11:35:31.658Z",
+  "fetchedAt": "2026-12-12T12:48:20.919Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8201,13 +8201,14 @@
         "home": {
           "pid": 4895,
           "name": "הפועל רג דרום",
-          "goals": null
+          "goals": 3
         },
         "away": {
           "pid": 1851,
           "name": "מכבי נתניה 1",
-          "goals": null
-        }
+          "goals": 2
+        },
+        "unofficial": true
       },
       {
         "id": "6b100d1d39d5a8649114ee8b",
@@ -8249,13 +8250,14 @@
         "home": {
           "pid": 6896,
           "name": "מ.ס. חיפה רובי שפירא",
-          "goals": null
+          "goals": 0
         },
         "away": {
           "pid": 7460,
           "name": "מכבי ע. קרית אתא",
-          "goals": null
-        }
+          "goals": 3
+        },
+        "unofficial": true
       },
       {
         "id": "6b100d1d39d5a8649114ee8a",
