@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 2
   },
-  "fetchedAt": "2026-12-12T17:33:27.317Z",
+  "fetchedAt": "2026-12-12T18:35:37.681Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8207,8 +8207,7 @@
           "pid": 1851,
           "name": "מכבי נתניה 1",
           "goals": 2
-        },
-        "unofficial": true
+        }
       },
       {
         "id": "6b100d1d39d5a8649114ee8b",
