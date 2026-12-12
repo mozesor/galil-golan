@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 2
   },
-  "fetchedAt": "2026-12-12T14:35:32.216Z",
+  "fetchedAt": "2026-12-12T17:33:27.317Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8283,13 +8283,14 @@
         "home": {
           "pid": 6103,
           "name": "מ.כ. נוה יוסף",
-          "goals": null
+          "goals": 4
         },
         "away": {
           "pid": 6170,
           "name": "מ.ס. קרית ים",
-          "goals": null
-        }
+          "goals": 3
+        },
+        "unofficial": true
       },
       {
         "id": "6b100d1d39d5a8649114ee93",
