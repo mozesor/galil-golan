@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 2
   },
-  "fetchedAt": "2026-12-12T18:35:37.681Z",
+  "fetchedAt": "2026-12-12T21:05:34.307Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8255,8 +8255,7 @@
           "pid": 7460,
           "name": "מכבי ע. קרית אתא",
           "goals": 3
-        },
-        "unofficial": true
+        }
       },
       {
         "id": "6b100d1d39d5a8649114ee8a",
@@ -8315,12 +8314,12 @@
         "home": {
           "pid": 3756,
           "name": "מ.ס. שפרעם",
-          "goals": null
+          "goals": 2
         },
         "away": {
           "pid": 4997,
           "name": "מכבי ע. כפר יונה צו פיוס",
-          "goals": null
+          "goals": 4
         }
       },
       {
