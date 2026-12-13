@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 4
   },
-  "fetchedAt": "2026-12-13T17:23:22.670Z",
+  "fetchedAt": "2026-12-13T20:18:25.381Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8337,13 +8337,14 @@
         "home": {
           "pid": 2254,
           "name": "הפועל ראשלצ",
-          "goals": null
+          "goals": 3
         },
         "away": {
           "pid": 3912,
           "name": "ביתר עירוני קרית גת דודו צו פיוס",
-          "goals": null
-        }
+          "goals": 1
+        },
+        "unofficial": true
       },
       {
         "id": "6b100d1d39d5a8649114ee98",
