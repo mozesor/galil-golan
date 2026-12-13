@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 4
   },
-  "fetchedAt": "2026-12-13T12:13:21.767Z",
+  "fetchedAt": "2026-12-13T12:28:24.065Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -740,6 +740,29 @@
       }
     },
     {
+      "id": "6acc331a9878872a9639eb56",
+      "date": "2026-12-18T10:00:00.000Z",
+      "round": 7,
+      "finished": false,
+      "home": {
+        "id": "68b5d99c1348fa686c13b831",
+        "pid": 8483,
+        "name": "מועדון הכדורגל מרום הגליל צו פיוס",
+        "goals": null
+      },
+      "away": {
+        "id": "6ab9c8e2068ef07a1cafbb23",
+        "pid": 8657,
+        "name": "מ.כ.גליל גולן דרום צו פיוס",
+        "goals": null
+      },
+      "ifa": {
+        "date": "2026-12-19",
+        "time": null,
+        "venue": null
+      }
+    },
+    {
       "id": "6acc331a9878872a9639eb53",
       "date": "2026-12-18T22:00:00.000Z",
       "round": 7,
@@ -773,29 +796,6 @@
         "pid": 6639,
         "name": "הפועל מטה אשר 2",
         "goals": null
-      }
-    },
-    {
-      "id": "6acc331a9878872a9639eb56",
-      "date": "2026-12-18T22:00:00.000Z",
-      "round": 7,
-      "finished": false,
-      "home": {
-        "id": "68b5d99c1348fa686c13b831",
-        "pid": 8483,
-        "name": "מועדון הכדורגל מרום הגליל צו פיוס",
-        "goals": null
-      },
-      "away": {
-        "id": "6ab9c8e2068ef07a1cafbb23",
-        "pid": 8657,
-        "name": "מ.כ.גליל גולן דרום צו פיוס",
-        "goals": null
-      },
-      "ifa": {
-        "date": "2026-12-19",
-        "time": null,
-        "venue": null
       }
     },
     {
