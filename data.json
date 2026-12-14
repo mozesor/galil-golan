@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 4
   },
-  "fetchedAt": "2026-12-14T19:35:27.309Z",
+  "fetchedAt": "2026-12-14T20:18:21.973Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8389,13 +8389,14 @@
         "home": {
           "pid": 3377,
           "name": "ביתר י-ם צו פיוס",
-          "goals": null
+          "goals": 0
         },
         "away": {
           "pid": 1033,
           "name": "מכבי תא עופר דקל",
-          "goals": null
-        }
+          "goals": 5
+        },
+        "unofficial": true
       },
       {
         "id": "6b100d1d39d5a8649114ee97",
