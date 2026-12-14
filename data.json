@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 4
   },
-  "fetchedAt": "2026-12-14T12:33:26.302Z",
+  "fetchedAt": "2026-12-14T19:35:27.309Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8373,12 +8373,12 @@
         "home": {
           "pid": 2849,
           "name": "הפועל כפס אור",
-          "goals": null
+          "goals": 3
         },
         "away": {
           "pid": 8138,
           "name": "ה.מ יהודה ד' צו פיוס",
-          "goals": null
+          "goals": 1
         }
       },
       {
