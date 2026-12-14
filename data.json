@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 4
   },
-  "fetchedAt": "2026-12-13T20:35:28.157Z",
+  "fetchedAt": "2026-12-14T05:03:26.862Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -763,6 +763,24 @@
       }
     },
     {
+      "id": "6acc331a9878872a9639eb5c",
+      "date": "2026-12-18T11:50:00.000Z",
+      "round": 7,
+      "finished": false,
+      "home": {
+        "id": "68b5d99c1348fa686c13b7aa",
+        "pid": 5104,
+        "name": "מכבי סקציה מעלות תרשיחא צו פיוס",
+        "goals": null
+      },
+      "away": {
+        "id": "6ab9c8e2068ef07a1cafbba4",
+        "pid": 2029,
+        "name": "הפ' רמות מנשה מגידו 2",
+        "goals": null
+      }
+    },
+    {
       "id": "6acc331a9878872a9639eb53",
       "date": "2026-12-18T22:00:00.000Z",
       "round": 7,
@@ -831,24 +849,6 @@
         "id": "68b5d99c1348fa686c13b8c4",
         "pid": 3232,
         "name": "מ.כ קרית חיים שמשון צו פיוס",
-        "goals": null
-      }
-    },
-    {
-      "id": "6acc331a9878872a9639eb5c",
-      "date": "2026-12-18T22:00:00.000Z",
-      "round": 7,
-      "finished": false,
-      "home": {
-        "id": "68b5d99c1348fa686c13b7aa",
-        "pid": 5104,
-        "name": "מכבי סקציה מעלות תרשיחא צו פיוס",
-        "goals": null
-      },
-      "away": {
-        "id": "6ab9c8e2068ef07a1cafbba4",
-        "pid": 2029,
-        "name": "הפ' רמות מנשה מגידו 2",
         "goals": null
       }
     },
@@ -8353,13 +8353,18 @@
         "home": {
           "pid": 5541,
           "name": "מכבי עמישב פת צו פיוס",
-          "goals": null
+          "goals": 1
         },
         "away": {
           "pid": 5012,
           "name": "הפועל מטה אשר צו פיוס",
-          "goals": null
-        }
+          "goals": 1
+        },
+        "et": [
+          3,
+          1
+        ],
+        "unofficial": true
       },
       {
         "id": "6b100d1d39d5a8649114ee92",
