@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 4
   },
-  "fetchedAt": "2026-12-15T17:35:28.788Z",
+  "fetchedAt": "2026-12-15T19:03:24.292Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -725,18 +725,18 @@
       "id": "6acc331a9878872a9639eb30",
       "date": "2026-12-15T17:00:00.000Z",
       "round": 4,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "68b5d99c1348fa686c13b7df",
         "pid": 7575,
         "name": "הפועל עירוני כרמיאל 2 צו פיוס",
-        "goals": null
+        "goals": 4
       },
       "away": {
         "id": "68b5d99c1348fa686c13b864",
         "pid": 4180,
         "name": "איחוד הפועל ביר אל מכסור",
-        "goals": null
+        "goals": 1
       }
     },
     {
@@ -4355,6 +4355,19 @@
     },
     {
       "rank": 4,
+      "id": "68b5d99c1348fa686c13b7df",
+      "name": "הפועל עירוני כרמיאל 2 צו פיוס",
+      "games": 4,
+      "wins": 3,
+      "draws": 1,
+      "losses": 0,
+      "gf": 14,
+      "ga": 4,
+      "gd": 10,
+      "points": 10
+    },
+    {
+      "rank": 5,
       "id": "68b5d99c1348fa686c13b82d",
       "name": "הפועל עמק הירדן",
       "games": 4,
@@ -4367,7 +4380,7 @@
       "points": 9
     },
     {
-      "rank": 5,
+      "rank": 6,
       "id": "68ccd70a1b7b720e589fa019",
       "name": "הפועל מטה אשר 2",
       "games": 5,
@@ -4380,7 +4393,7 @@
       "points": 9
     },
     {
-      "rank": 6,
+      "rank": 7,
       "id": "68ccd70a1b7b720e589fa01c",
       "name": "מכבי עירוני קרית אתא 3",
       "games": 4,
@@ -4393,29 +4406,16 @@
       "points": 7
     },
     {
-      "rank": 7,
+      "rank": 8,
       "id": "68b5d99c1348fa686c13b864",
       "name": "איחוד הפועל ביר אל מכסור",
-      "games": 4,
+      "games": 5,
       "wins": 2,
       "draws": 1,
-      "losses": 1,
-      "gf": 16,
-      "ga": 9,
-      "gd": 7,
-      "points": 7
-    },
-    {
-      "rank": 8,
-      "id": "68b5d99c1348fa686c13b7df",
-      "name": "הפועל עירוני כרמיאל 2 צו פיוס",
-      "games": 3,
-      "wins": 2,
-      "draws": 1,
-      "losses": 0,
-      "gf": 10,
-      "ga": 3,
-      "gd": 7,
+      "losses": 2,
+      "gf": 17,
+      "ga": 13,
+      "gd": 4,
       "points": 7
     },
     {
