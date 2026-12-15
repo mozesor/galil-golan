@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 4
   },
-  "fetchedAt": "2026-12-15T19:03:24.292Z",
+  "fetchedAt": "2026-12-15T19:48:30.789Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8421,13 +8421,14 @@
         "home": {
           "pid": 2568,
           "name": "הפועל עכו 1",
-          "goals": null
+          "goals": 1
         },
         "away": {
           "pid": 4912,
           "name": "מ.ס. קדימה צורן צו פיוס",
-          "goals": null
-        }
+          "goals": 6
+        },
+        "unofficial": true
       }
     ]
   }
