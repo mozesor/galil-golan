@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 7
   },
-  "fetchedAt": "2026-12-18T13:13:25.110Z",
+  "fetchedAt": "2026-12-18T13:18:37.967Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -761,18 +761,18 @@
       "id": "6acc331a9878872a9639eb56",
       "date": "2026-12-18T10:00:00.000Z",
       "round": 7,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "68b5d99c1348fa686c13b831",
         "pid": 8483,
         "name": "מועדון הכדורגל מרום הגליל צו פיוס",
-        "goals": null
+        "goals": 2
       },
       "away": {
         "id": "6ab9c8e2068ef07a1cafbb23",
         "pid": 8657,
         "name": "מ.כ.גליל גולן דרום צו פיוס",
-        "goals": null
+        "goals": 4
       },
       "ifa": {
         "date": "2026-12-19",
