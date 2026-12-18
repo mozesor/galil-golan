@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 7
   },
-  "fetchedAt": "2026-12-18T13:18:37.967Z",
+  "fetchedAt": "2026-12-18T21:50:12.766Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -820,18 +820,18 @@
       "id": "6acc331a9878872a9639eb5e",
       "date": "2026-12-18T12:00:00.000Z",
       "round": 7,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "68b5d99c1348fa686c13b80c",
         "pid": 7769,
         "name": "ביתר נהריה 2 צו פיוס",
-        "goals": null
+        "goals": 1
       },
       "away": {
         "id": "68ccd70a1b7b720e589fa01c",
         "pid": 8512,
         "name": "מכבי עירוני קרית אתא 3",
-        "goals": null
+        "goals": 2
       }
     },
     {
@@ -4342,19 +4342,32 @@
     },
     {
       "rank": 3,
-      "id": "68b5d99c1348fa686c13b80c",
-      "name": "ביתר נהריה 2 צו פיוס",
+      "id": "68ccd70a1b7b720e589fa01c",
+      "name": "מכבי עירוני קרית אתא 3",
       "games": 5,
       "wins": 3,
       "draws": 1,
       "losses": 1,
       "gf": 27,
-      "ga": 12,
-      "gd": 15,
+      "ga": 10,
+      "gd": 17,
       "points": 10
     },
     {
       "rank": 4,
+      "id": "68b5d99c1348fa686c13b80c",
+      "name": "ביתר נהריה 2 צו פיוס",
+      "games": 6,
+      "wins": 3,
+      "draws": 1,
+      "losses": 2,
+      "gf": 28,
+      "ga": 14,
+      "gd": 14,
+      "points": 10
+    },
+    {
+      "rank": 5,
       "id": "68b5d99c1348fa686c13b7df",
       "name": "הפועל עירוני כרמיאל 2 צו פיוס",
       "games": 4,
@@ -4367,7 +4380,7 @@
       "points": 10
     },
     {
-      "rank": 5,
+      "rank": 6,
       "id": "68b5d99c1348fa686c13b82d",
       "name": "הפועל עמק הירדן",
       "games": 4,
@@ -4380,7 +4393,7 @@
       "points": 9
     },
     {
-      "rank": 6,
+      "rank": 7,
       "id": "68ccd70a1b7b720e589fa019",
       "name": "הפועל מטה אשר 2",
       "games": 5,
@@ -4391,19 +4404,6 @@
       "ga": 14,
       "gd": -6,
       "points": 9
-    },
-    {
-      "rank": 7,
-      "id": "68ccd70a1b7b720e589fa01c",
-      "name": "מכבי עירוני קרית אתא 3",
-      "games": 4,
-      "wins": 2,
-      "draws": 1,
-      "losses": 1,
-      "gf": 25,
-      "ga": 9,
-      "gd": 16,
-      "points": 7
     },
     {
       "rank": 8,
