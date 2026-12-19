@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 7
   },
-  "fetchedAt": "2026-12-19T10:43:28.693Z",
+  "fetchedAt": "2026-12-19T10:48:25.775Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -838,18 +838,18 @@
       "id": "6acc331a9878872a9639eb54",
       "date": "2026-12-19T08:00:00.000Z",
       "round": 7,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "68b5d99c1348fa686c13b82d",
         "pid": 6751,
         "name": "הפועל עמק הירדן",
-        "goals": null
+        "goals": 3
       },
       "away": {
         "id": "68ccd70a1b7b720e589fa019",
         "pid": 6639,
         "name": "הפועל מטה אשר 2",
-        "goals": null
+        "goals": 1
       }
     },
     {
