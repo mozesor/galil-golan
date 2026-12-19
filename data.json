@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 7
   },
-  "fetchedAt": "2026-12-18T21:50:12.766Z",
+  "fetchedAt": "2026-12-19T10:43:28.693Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -4342,6 +4342,19 @@
     },
     {
       "rank": 3,
+      "id": "68b5d99c1348fa686c13b82d",
+      "name": "הפועל עמק הירדן",
+      "games": 5,
+      "wins": 4,
+      "draws": 0,
+      "losses": 1,
+      "gf": 18,
+      "ga": 3,
+      "gd": 15,
+      "points": 12
+    },
+    {
+      "rank": 4,
       "id": "68ccd70a1b7b720e589fa01c",
       "name": "מכבי עירוני קרית אתא 3",
       "games": 5,
@@ -4354,7 +4367,7 @@
       "points": 10
     },
     {
-      "rank": 4,
+      "rank": 5,
       "id": "68b5d99c1348fa686c13b80c",
       "name": "ביתר נהריה 2 צו פיוס",
       "games": 6,
@@ -4367,7 +4380,7 @@
       "points": 10
     },
     {
-      "rank": 5,
+      "rank": 6,
       "id": "68b5d99c1348fa686c13b7df",
       "name": "הפועל עירוני כרמיאל 2 צו פיוס",
       "games": 4,
@@ -4380,29 +4393,16 @@
       "points": 10
     },
     {
-      "rank": 6,
-      "id": "68b5d99c1348fa686c13b82d",
-      "name": "הפועל עמק הירדן",
-      "games": 4,
-      "wins": 3,
-      "draws": 0,
-      "losses": 1,
-      "gf": 15,
-      "ga": 2,
-      "gd": 13,
-      "points": 9
-    },
-    {
       "rank": 7,
       "id": "68ccd70a1b7b720e589fa019",
       "name": "הפועל מטה אשר 2",
-      "games": 5,
+      "games": 6,
       "wins": 3,
       "draws": 0,
-      "losses": 2,
-      "gf": 8,
-      "ga": 14,
-      "gd": -6,
+      "losses": 3,
+      "gf": 9,
+      "ga": 17,
+      "gd": -8,
       "points": 9
     },
     {
