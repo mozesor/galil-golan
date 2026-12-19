@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 7
   },
-  "fetchedAt": "2026-12-19T10:48:25.775Z",
+  "fetchedAt": "2026-12-19T17:31:59.989Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -802,18 +802,18 @@
       "id": "6acc331a9878872a9639eb5c",
       "date": "2026-12-18T11:50:00.000Z",
       "round": 7,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "68b5d99c1348fa686c13b7aa",
         "pid": 5104,
         "name": "מכבי סקציה מעלות תרשיחא צו פיוס",
-        "goals": null
+        "goals": 10
       },
       "away": {
         "id": "6ab9c8e2068ef07a1cafbba4",
         "pid": 2029,
         "name": "הפ' רמות מנשה מגידו 2",
-        "goals": null
+        "goals": 1
       }
     },
     {
@@ -4394,6 +4394,19 @@
     },
     {
       "rank": 7,
+      "id": "68b5d99c1348fa686c13b7aa",
+      "name": "מכבי סקציה מעלות תרשיחא צו פיוס",
+      "games": 6,
+      "wins": 3,
+      "draws": 1,
+      "losses": 2,
+      "gf": 26,
+      "ga": 20,
+      "gd": 6,
+      "points": 10
+    },
+    {
+      "rank": 8,
       "id": "68ccd70a1b7b720e589fa019",
       "name": "הפועל מטה אשר 2",
       "games": 6,
@@ -4406,7 +4419,7 @@
       "points": 9
     },
     {
-      "rank": 8,
+      "rank": 9,
       "id": "68b5d99c1348fa686c13b864",
       "name": "איחוד הפועל ביר אל מכסור",
       "games": 6,
@@ -4416,19 +4429,6 @@
       "gf": 19,
       "ga": 17,
       "gd": 2,
-      "points": 7
-    },
-    {
-      "rank": 9,
-      "id": "68b5d99c1348fa686c13b7aa",
-      "name": "מכבי סקציה מעלות תרשיחא צו פיוס",
-      "games": 5,
-      "wins": 2,
-      "draws": 1,
-      "losses": 2,
-      "gf": 16,
-      "ga": 19,
-      "gd": -3,
       "points": 7
     },
     {
@@ -4500,13 +4500,13 @@
       "rank": 15,
       "id": "6ab9c8e2068ef07a1cafbba4",
       "name": "הפ' רמות מנשה מגידו 2",
-      "games": 4,
+      "games": 5,
       "wins": 0,
       "draws": 0,
-      "losses": 4,
-      "gf": 0,
-      "ga": 32,
-      "gd": -32,
+      "losses": 5,
+      "gf": 1,
+      "ga": 42,
+      "gd": -41,
       "points": 0
     },
     {
