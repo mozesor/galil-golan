@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 7
   },
-  "fetchedAt": "2026-12-21T12:33:27.799Z",
+  "fetchedAt": "2026-12-21T19:03:40.763Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -856,18 +856,18 @@
       "id": "6acc331a9878872a9639eb58",
       "date": "2026-12-21T13:00:00.000Z",
       "round": 7,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "6acc331a9878872a9639eaff",
         "pid": 8403,
         "name": "מ.ס. קרית חיים צו פיוס",
-        "goals": null
+        "goals": 1
       },
       "away": {
         "id": "68b5d99c1348fa686c13b7df",
         "pid": 7575,
         "name": "הפועל עירוני כרמיאל 2 צו פיוס",
-        "goals": null
+        "goals": 19
       }
     },
     {
@@ -4342,6 +4342,19 @@
     },
     {
       "rank": 3,
+      "id": "68b5d99c1348fa686c13b7df",
+      "name": "הפועל עירוני כרמיאל 2 צו פיוס",
+      "games": 5,
+      "wins": 4,
+      "draws": 1,
+      "losses": 0,
+      "gf": 33,
+      "ga": 5,
+      "gd": 28,
+      "points": 13
+    },
+    {
+      "rank": 4,
       "id": "68b5d99c1348fa686c13b82d",
       "name": "הפועל עמק הירדן",
       "games": 5,
@@ -4354,7 +4367,7 @@
       "points": 12
     },
     {
-      "rank": 4,
+      "rank": 5,
       "id": "68ccd70a1b7b720e589fa01c",
       "name": "מכבי עירוני קרית אתא 3",
       "games": 5,
@@ -4367,7 +4380,7 @@
       "points": 10
     },
     {
-      "rank": 5,
+      "rank": 6,
       "id": "68b5d99c1348fa686c13b80c",
       "name": "ביתר נהריה 2 צו פיוס",
       "games": 6,
@@ -4377,19 +4390,6 @@
       "gf": 28,
       "ga": 14,
       "gd": 14,
-      "points": 10
-    },
-    {
-      "rank": 6,
-      "id": "68b5d99c1348fa686c13b7df",
-      "name": "הפועל עירוני כרמיאל 2 צו פיוס",
-      "games": 4,
-      "wins": 3,
-      "draws": 1,
-      "losses": 0,
-      "gf": 14,
-      "ga": 4,
-      "gd": 10,
       "points": 10
     },
     {
@@ -4513,13 +4513,13 @@
       "rank": 16,
       "id": "6acc331a9878872a9639eaff",
       "name": "מ.ס. קרית חיים צו פיוס",
-      "games": 3,
+      "games": 4,
       "wins": 0,
       "draws": 0,
-      "losses": 3,
-      "gf": 2,
-      "ga": 44,
-      "gd": -42,
+      "losses": 4,
+      "gf": 3,
+      "ga": 63,
+      "gd": -60,
       "points": 0
     }
   ],
