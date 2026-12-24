@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 8
   },
-  "fetchedAt": "2026-12-23T05:03:33.377Z",
+  "fetchedAt": "2026-12-24T15:14:24.995Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8428,6 +8428,142 @@
           "name": "מ.ס. קדימה צורן צו פיוס",
           "goals": 6
         }
+      },
+      {
+        "id": "manual-cup-r5-1033-1049",
+        "date": "2027-01-01T22:00:00.000Z",
+        "round": 5,
+        "roundName": "שמינית גמר",
+        "home": {
+          "pid": 1033,
+          "name": "מכבי תא עופר דקל",
+          "goals": null
+        },
+        "away": {
+          "pid": 1049,
+          "name": "מכבי פת מנשה משיח",
+          "goals": null
+        },
+        "manual": true
+      },
+      {
+        "id": "manual-cup-r5-1034-3875",
+        "date": "2027-01-01T22:00:00.000Z",
+        "round": 5,
+        "roundName": "שמינית גמר",
+        "home": {
+          "pid": 1034,
+          "name": "מכבי תא",
+          "goals": null
+        },
+        "away": {
+          "pid": 3875,
+          "name": "מ.כ. מועצה איזורית חוף אשקלון צו פיוס",
+          "goals": null
+        },
+        "manual": true
+      },
+      {
+        "id": "manual-cup-r5-2254-4997",
+        "date": "2027-01-01T22:00:00.000Z",
+        "round": 5,
+        "roundName": "שמינית גמר",
+        "home": {
+          "pid": 2254,
+          "name": "הפועל ראשלצ",
+          "goals": null
+        },
+        "away": {
+          "pid": 4997,
+          "name": "מכבי ע. כפר יונה צו פיוס",
+          "goals": null
+        },
+        "manual": true
+      },
+      {
+        "id": "manual-cup-r5-2849-5541",
+        "date": "2027-01-01T22:00:00.000Z",
+        "round": 5,
+        "roundName": "שמינית גמר",
+        "home": {
+          "pid": 2849,
+          "name": "הפועל כפס אור",
+          "goals": null
+        },
+        "away": {
+          "pid": 5541,
+          "name": "מכבי עמישב פת צו פיוס",
+          "goals": null
+        },
+        "manual": true
+      },
+      {
+        "id": "manual-cup-r5-3547-4912",
+        "date": "2027-01-01T22:00:00.000Z",
+        "round": 5,
+        "roundName": "שמינית גמר",
+        "home": {
+          "pid": 3547,
+          "name": "מכבי צורן דרום צו פיוס",
+          "goals": null
+        },
+        "away": {
+          "pid": 4912,
+          "name": "מ.ס. קדימה צורן צו פיוס",
+          "goals": null
+        },
+        "manual": true
+      },
+      {
+        "id": "manual-cup-r5-4895-2134",
+        "date": "2027-01-01T22:00:00.000Z",
+        "round": 5,
+        "roundName": "שמינית גמר",
+        "home": {
+          "pid": 4895,
+          "name": "הפועל רג דרום",
+          "goals": null
+        },
+        "away": {
+          "pid": 2134,
+          "name": "הפועל תא איתי תמיר",
+          "goals": null
+        },
+        "manual": true
+      },
+      {
+        "id": "manual-cup-r5-6103-1850",
+        "date": "2027-01-01T22:00:00.000Z",
+        "round": 5,
+        "roundName": "שמינית גמר",
+        "home": {
+          "pid": 6103,
+          "name": "מ.כ. נוה יוסף",
+          "goals": null
+        },
+        "away": {
+          "pid": 1850,
+          "name": "מכבי חיפה שמואל",
+          "goals": null
+        },
+        "manual": true
+      },
+      {
+        "id": "manual-cup-r5-7460-4666",
+        "date": "2027-01-01T22:00:00.000Z",
+        "round": 5,
+        "roundName": "שמינית גמר",
+        "home": {
+          "pid": 7460,
+          "name": "מכבי ע. קרית אתא",
+          "goals": null
+        },
+        "away": {
+          "pid": 4666,
+          "name": "בני יהודה ת'א",
+          "goals": null
+        },
+        "manual": true
       }
     ]
   }
