@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 8
   },
-  "fetchedAt": "2026-12-24T17:33:30.907Z",
+  "fetchedAt": "2026-12-24T19:18:31.782Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -892,18 +892,18 @@
       "id": "6acc331a9878872a9639eb62",
       "date": "2026-12-24T17:20:00.000Z",
       "round": 8,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "68b5d99c1348fa686c13b83a",
         "pid": 8356,
         "name": "הפועל עכו 2",
-        "goals": null
+        "goals": 3
       },
       "away": {
         "id": "68ccd70e1b7b720e589fa325",
         "pid": 5942,
         "name": "מ.ס. כפר קמא",
-        "goals": null
+        "goals": 1
       }
     },
     {
@@ -4318,13 +4318,13 @@
       "rank": 1,
       "id": "68ccd70e1b7b720e589fa325",
       "name": "מ.ס. כפר קמא",
-      "games": 6,
+      "games": 7,
       "wins": 6,
       "draws": 0,
-      "losses": 0,
-      "gf": 33,
-      "ga": 7,
-      "gd": 26,
+      "losses": 1,
+      "gf": 34,
+      "ga": 10,
+      "gd": 24,
       "points": 18
     },
     {
@@ -4433,6 +4433,19 @@
     },
     {
       "rank": 10,
+      "id": "68b5d99c1348fa686c13b83a",
+      "name": "הפועל עכו 2",
+      "games": 7,
+      "wins": 2,
+      "draws": 1,
+      "losses": 4,
+      "gf": 15,
+      "ga": 18,
+      "gd": -3,
+      "points": 7
+    },
+    {
+      "rank": 11,
       "id": "68b5d99c1348fa686c13b831",
       "name": "מועדון הכדורגל מרום הגליל צו פיוס",
       "games": 5,
@@ -4445,7 +4458,7 @@
       "points": 6
     },
     {
-      "rank": 11,
+      "rank": 12,
       "id": "68b5d99c1348fa686c13b87b",
       "name": "מרכז קהילתי גולן קצרין צו פיוס",
       "games": 5,
@@ -4455,19 +4468,6 @@
       "gf": 14,
       "ga": 14,
       "gd": 0,
-      "points": 4
-    },
-    {
-      "rank": 12,
-      "id": "68b5d99c1348fa686c13b83a",
-      "name": "הפועל עכו 2",
-      "games": 6,
-      "wins": 1,
-      "draws": 1,
-      "losses": 4,
-      "gf": 12,
-      "ga": 17,
-      "gd": -5,
       "points": 4
     },
     {
