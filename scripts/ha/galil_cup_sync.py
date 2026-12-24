@@ -47,6 +47,7 @@ SITES = [
 ONE_CUP = {591: 1306, 592: 1304}   # מזהה הגביע ב-ONE, לבדיקת הכיוון של עמודת התוצאה
 ONE_URL = "https://vole.one.co.il/api/leagues/rounds?league_id={lid}&round={rnd}"
 RESULTS = {}      # cup_id → תוצאות הסיבוב הנוכחי מדף הגביע
+ROUND_NAMES = {}  # cup_id → שם השלב (שמינית גמר / רבע גמר...), כשאין בדף מספר מחזור
 RESULTS_OK = {}   # cup_id → (תקין, הסבר) מבדיקת הכיוון
 LETTERS = {1: "א", 2: "ב", 3: "ג", 4: "ד", 5: "ה", 6: "ו", 7: "ז", 8: "ח", 9: "ט", 10: "י"}
 DRY = "--dry" in sys.argv
@@ -172,6 +173,15 @@ def fetch_ifa(cup_id):
     RESULTS[cup_id] = parse_results(html)
     m = re.search(r"id='ddlRoundsLabel'>\s*מחזור\s+(\d+)", html)
     round_no = int(m.group(1)) if m else 0
+    if not round_no:
+        # 24/12/2026: משמינית הגמר הדף מציג שם שלב במקום "מחזור N". המספר והשם נלקחים מהאפשרות הנבחרת ברשימת השלבים.
+        for o in re.finditer(r"<option([^>]*)>([^<]*)</option>", html):
+            n = re.search(r"data-current-round='(\d+)'", o.group(1))
+            if n and re.search(r"\bselected\b", o.group(1)):
+                round_no = int(n.group(1))
+                if "גמר" in o.group(2):
+                    ROUND_NAMES[cup_id] = clean(o.group(2))
+                break
     rows = []
     for part in re.split(r'<div class="table_row ?"', html)[1:]:
         t = re.match(r"\s*data-team1='(-?\d+)' data-team2='(-?\d+)'", part)
@@ -303,6 +313,7 @@ def sync_site(site, round_no, rows, token, team_rows=None):
     games_ovr = ovr.setdefault("games", {})
     one_games = [g for g in (data.get("cup") or {}).get("games", []) if not g.get("manual")]
     changed = False
+    round_name = ROUND_NAMES.get(site["cup"]) or f"סיבוב {LETTERS.get(round_no, round_no)}"
     # תוצאות הגביע מההתאחדות. תוצאה שכבר נרשמה לא נמחקת (רק מתעדכנת), כדי שתקלה רגעית בדף לא תעלים תוצאות מהאתר.
     if cup_res and round_no:
         store = ovr.setdefault("cupIfa", {})
@@ -338,6 +349,9 @@ def sync_site(site, round_no, rows, token, team_rows=None):
                 upd["venue"] = r["venue"]
             if r["date"] != ex.get("date"):
                 upd["date"] = r["date"]
+            if round_no and not ex.get("round"):   # נרשם כשמספר הסיבוב לא זוהה ("סיבוב 0")
+                upd["round"] = round_no
+                upd["roundName"] = round_name
             if upd:
                 ex.update(upd)
                 changed = True
@@ -348,7 +362,7 @@ def sync_site(site, round_no, rows, token, team_rows=None):
         extras.append({
             "id": f"manual-cup-r{round_no}-{r['date']}",
             "cup": True,
-            "roundName": f"סיבוב {LETTERS.get(round_no, round_no)}",
+            "roundName": round_name,
             "round": round_no,
             "date": r["date"],
             "home": r["home"],
