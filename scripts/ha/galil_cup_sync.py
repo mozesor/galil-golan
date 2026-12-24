@@ -40,9 +40,9 @@ SITES = [
     {"name": "דרום", "repo": "mozesor/galil-golan", "team": 8657, "cup": 591},
     {"name": "צפון", "repo": "mozesor/galil-golan-tzafon", "team": 3674, "cup": 591},
     {"name": "הפועל פ\"ת", "repo": "mozesor/hapoel-pt-tzafon", "team": 6174, "cup": 592},
-    # 13/11/2026: ילדים ג׳ של גליל גולן. בלי גביע באתר (cup None): רק שעות, מגרשים ותאריכים של משחקי הליגה מדף הקבוצה.
-    {"name": "דרום ג׳", "repo": "mozesor/galil-golan-darom-gimel", "team": 3675, "cup": None},
-    {"name": "צפון ג׳", "repo": "mozesor/galil-golan-tzafon-gimel", "team": 8526, "cup": None},
+    # 24/12/2026: גם לילדים ג׳ של גליל גולן יש גביע באתר (עד אז cup היה None)
+    {"name": "דרום ג׳", "repo": "mozesor/galil-golan-darom-gimel", "team": 3675, "cup": 592},
+    {"name": "צפון ג׳", "repo": "mozesor/galil-golan-tzafon-gimel", "team": 8526, "cup": 592},
 ]
 ONE_CUP = {591: 1306, 592: 1304}   # מזהה הגביע ב-ONE, לבדיקת הכיוון של עמודת התוצאה
 ONE_URL = "https://vole.one.co.il/api/leagues/rounds?league_id={lid}&round={rnd}"
@@ -326,6 +326,16 @@ def sync_site(site, round_no, rows, token, team_rows=None):
             store[str(round_no)] = new
             changed = True
             out["results"] = len([k for k in new if new[k] and new[k] != cur.get(k)])
+    # 24/12/2026: כל הגרלת הסיבוב, גם כשהקבוצה שלנו כבר בחוץ (שמינית, רבע, חצי, גמר), עד ש-ONE מפרסם את הסיבוב.
+    one_rounds = {g.get("round") for g in (data.get("cup") or {}).get("all", []) if not g.get("manual")}
+    pairs = [[r["home_id"], r["away_id"], r["date"], r["time"]] for r in rows if r["home_id"] > 0 and r["away_id"] > 0]
+    if pairs and round_no and round_no not in one_rounds:
+        man = ovr.setdefault("cupAllManual", {})
+        new = {"roundName": round_name, "date": min(p[2] for p in pairs), "note": "מאתר ההתאחדות. נשמט לבד כש-ONE מפרסם את הסיבוב.", "pairs": pairs}
+        if man.get(str(round_no)) != new:
+            man[str(round_no)] = new
+            changed = True
+            out["draw"] = f"{round_name}: {len(pairs)} משחקים"
     for r in ours:
         opp_id = r["away_id"] if r["home_id"] == site["team"] else r["home_id"]
         opp = r["away"] if r["home_id"] == site["team"] else r["home"]

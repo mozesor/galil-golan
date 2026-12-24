@@ -962,7 +962,7 @@ function ticket(g,i=0,focus=ME.id){
 }
 function renderGames(first){
   const body=$("#gamesBody"),bar=$("#roundsBar");
-  if(state.gamesMode===2){ bar.hidden=true; body.innerHTML=cupHtml(); return; }
+  if(state.gamesMode===2){ bar.hidden=true; body.innerHTML=cupHtml(); const sel=body.querySelector(".rounds [aria-selected=true]"); if(sel){ const p=sel.parentNode,a=sel.getBoundingClientRect(),b=p.getBoundingClientRect(); p.scrollLeft+=a.left+a.width/2-b.left-b.width/2; } return; }
   if(state.gamesMode===0){
     bar.hidden=true; const my=myGames();
     body.innerHTML=my.length?my.map((g,i)=>ticket(g,i)).join(""):`<div class="empty"><b>אין משחקים</b>הלוח טרם פורסם.</div>`;
