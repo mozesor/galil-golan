@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 8
   },
-  "fetchedAt": "2026-12-25T11:28:28.028Z",
+  "fetchedAt": "2026-12-25T11:48:26.167Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -910,18 +910,18 @@
       "id": "6acc331a9878872a9639eb6e",
       "date": "2026-12-24T17:45:00.000Z",
       "round": 8,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "68ccd70a1b7b720e589fa019",
         "pid": 6639,
         "name": "הפועל מטה אשר 2",
-        "goals": null
+        "goals": 1
       },
       "away": {
         "id": "68b5d99c1348fa686c13b831",
         "pid": 8483,
         "name": "מועדון הכדורגל מרום הגליל צו פיוס",
-        "goals": null
+        "goals": 0
       }
     },
     {
