@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 8
   },
-  "fetchedAt": "2026-12-25T05:03:31.235Z",
+  "fetchedAt": "2026-12-25T11:28:28.028Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -928,18 +928,18 @@
       "id": "6acc331a9878872a9639eb66",
       "date": "2026-12-25T07:30:00.000Z",
       "round": 8,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "6ab9c8e2068ef07a1cafbba4",
         "pid": 2029,
         "name": "הפ' רמות מנשה מגידו 2",
-        "goals": null
+        "goals": 1
       },
       "away": {
         "id": "68b5d99c1348fa686c13b80c",
         "pid": 7769,
         "name": "ביתר נהריה 2 צו פיוס",
-        "goals": null
+        "goals": 10
       }
     },
     {
@@ -4355,6 +4355,19 @@
     },
     {
       "rank": 4,
+      "id": "68b5d99c1348fa686c13b80c",
+      "name": "ביתר נהריה 2 צו פיוס",
+      "games": 7,
+      "wins": 4,
+      "draws": 1,
+      "losses": 2,
+      "gf": 38,
+      "ga": 15,
+      "gd": 23,
+      "points": 13
+    },
+    {
+      "rank": 5,
       "id": "68b5d99c1348fa686c13b82d",
       "name": "הפועל עמק הירדן",
       "games": 5,
@@ -4367,7 +4380,7 @@
       "points": 12
     },
     {
-      "rank": 5,
+      "rank": 6,
       "id": "68ccd70a1b7b720e589fa01c",
       "name": "מכבי עירוני קרית אתא 3",
       "games": 5,
@@ -4377,19 +4390,6 @@
       "gf": 27,
       "ga": 10,
       "gd": 17,
-      "points": 10
-    },
-    {
-      "rank": 6,
-      "id": "68b5d99c1348fa686c13b80c",
-      "name": "ביתר נהריה 2 צו פיוס",
-      "games": 6,
-      "wins": 3,
-      "draws": 1,
-      "losses": 2,
-      "gf": 28,
-      "ga": 14,
-      "gd": 14,
       "points": 10
     },
     {
@@ -4500,13 +4500,13 @@
       "rank": 15,
       "id": "6ab9c8e2068ef07a1cafbba4",
       "name": "הפ' רמות מנשה מגידו 2",
-      "games": 5,
+      "games": 6,
       "wins": 0,
       "draws": 0,
-      "losses": 5,
-      "gf": 1,
-      "ga": 42,
-      "gd": -41,
+      "losses": 6,
+      "gf": 2,
+      "ga": 52,
+      "gd": -50,
       "points": 0
     },
     {
