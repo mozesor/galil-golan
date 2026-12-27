@@ -66,7 +66,12 @@ def local_dt(iso_utc):
     return d.strftime("%d/%m"), d.strftime("%H:%M")
 
 
+STAGES = {4: "שמינית הגמר", 5: "רבע הגמר", 6: "חצי הגמר", 7: "הגמר"}
+
+
 def round_name(idx):
+    if idx in STAGES:
+        return STAGES[idx]
     return f"סיבוב {LETTERS[idx]}׳" if 0 <= idx < len(LETTERS) else f"סיבוב {idx + 1}"
 
 
@@ -145,6 +150,13 @@ def fetch_ifa_cup(cup_id):
     html = http(CUP_URL.format(cup=cup_id), accept="text/html")
     m = re.search(r"id='ddlRoundsLabel'>\s*מחזור\s+(\d+)", html)
     round_no = int(m.group(1)) if m else 0
+    if not round_no:
+        # 27/12/2026: משמינית הגמר הדף מציג שם שלב במקום "מחזור N"; המספר נלקח מהאפשרות הנבחרת (כמו ב-galil_cup_sync.py)
+        for o in re.finditer(r"<option([^>]*)>", html):
+            n = re.search(r"data-current-round='(\d+)'", o.group(1))
+            if n and re.search(r"\bselected\b", o.group(1)):
+                round_no = int(n.group(1))
+                break
     rows = []
     for part in re.split(r'<div class="table_row ?"', html)[1:]:
         t = re.match(r"\s*data-team1='(-?\d+)' data-team2='(-?\d+)'", part)
@@ -185,7 +197,8 @@ def check_ifa_rounds(state, out):
                         opp = r["away"] if home else r["home"]
                         tm = f' {r["time"]}' if re.match(r"^\d{1,2}:\d{2}$", r["time"]) and r["time"] != "00:00" else ""
                         ours.append(f'{label}: {opp} {"בבית" if home else "בחוץ"}, {r["date"]}{tm}')
-            txt = "; ".join(ours) if ours else 'השורה שלנו עדיין בלי שם (כנראה "מנצחת במשחק"), תתעדכן בהמשך'
+            unnamed = any(r["home_id"] < 0 or r["away_id"] < 0 for r in rows)
+            txt = "; ".join(ours) if ours else ('השורה שלנו אולי עדיין בלי שם ("מנצחת במשחק"), תתעדכן בהמשך' if unnamed else "הקבוצה שלנו לא משתתפת בסיבוב הזה")
             out["new"].append(f'🏆 ההתאחדות, {cup["name"]}: פורסם {round_name(round_no - 1)} ({len(rows)} משחקים). {txt}. {CUP_URL.format(cup=cup["ifa"])}')
         ifa[key] = round_no
         out["watch"][f'ההתאחדות {cup["name"]}'] = f"{round_name(round_no - 1)} פורסם, ממתין ל{round_name(round_no)}"
@@ -212,6 +225,16 @@ def check_ifa_news(state, out):
     state["ifa_news"] = list(dict.fromkeys(fresh + [s for s in seen if s not in fresh]))[:200]
 
 
+def once_a_day(state, errors):
+    """27/12/2026: אותה תקלה מדווחת פעם אחת ביום, לא בכל בדיקה."""
+    today = datetime.now().strftime("%Y-%m-%d")
+    told = {k: v for k, v in state.get("errors_told", {}).items() if v == today}
+    fresh = [e for e in errors if e not in told]
+    told.update({e: today for e in fresh})
+    state["errors_told"] = told
+    return fresh
+
+
 def main():
     state = {"rounds": {}, "rss": [], "initialized": False}
     if os.path.exists(STATE):
@@ -222,6 +245,7 @@ def main():
     check_one_rss(state, out)
     check_ifa_rounds(state, out)
     check_ifa_news(state, out)
+    out["errors"] = once_a_day(state, out["errors"])
     if not state["initialized"]:
         out["new"] = []   # ריצה ראשונה: רק לרשום את המצב הנוכחי
         state["initialized"] = True
