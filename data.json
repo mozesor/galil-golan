@@ -1,10 +1,10 @@
 {
   "rankChange": {
-    "from": 2,
-    "to": 3,
-    "points": 16,
+    "from": 3,
+    "to": 1,
+    "points": 19,
     "round": 8,
-    "at": "2026-12-24T17:33:30.907Z"
+    "at": "2026-12-27T20:18:31.663Z"
   },
   "me": {
     "id": "6ab9c8e2068ef07a1cafbb23",
@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 8
   },
-  "fetchedAt": "2026-12-27T20:03:35.828Z",
+  "fetchedAt": "2026-12-27T20:18:31.663Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -4316,6 +4316,19 @@
   "standings": [
     {
       "rank": 1,
+      "id": "6ab9c8e2068ef07a1cafbb23",
+      "name": "מ.כ.גליל גולן דרום צו פיוס",
+      "games": 7,
+      "wins": 6,
+      "draws": 1,
+      "losses": 0,
+      "gf": 58,
+      "ga": 12,
+      "gd": 46,
+      "points": 19
+    },
+    {
+      "rank": 2,
       "id": "68ccd70e1b7b720e589fa325",
       "name": "מ.ס. כפר קמא",
       "games": 7,
@@ -4328,7 +4341,7 @@
       "points": 18
     },
     {
-      "rank": 2,
+      "rank": 3,
       "id": "68b5d99c1348fa686c13b7df",
       "name": "הפועל עירוני כרמיאל 2 צו פיוס",
       "games": 6,
@@ -4338,19 +4351,6 @@
       "gf": 36,
       "ga": 7,
       "gd": 29,
-      "points": 16
-    },
-    {
-      "rank": 3,
-      "id": "6ab9c8e2068ef07a1cafbb23",
-      "name": "מ.כ.גליל גולן דרום צו פיוס",
-      "games": 6,
-      "wins": 5,
-      "draws": 1,
-      "losses": 0,
-      "gf": 37,
-      "ga": 12,
-      "gd": 25,
       "points": 16
     },
     {
@@ -4513,13 +4513,13 @@
       "rank": 16,
       "id": "6acc331a9878872a9639eaff",
       "name": "מ.ס. קרית חיים צו פיוס",
-      "games": 4,
+      "games": 5,
       "wins": 0,
       "draws": 0,
-      "losses": 4,
+      "losses": 5,
       "gf": 3,
-      "ga": 63,
-      "gd": -60,
+      "ga": 84,
+      "gd": -81,
       "points": 0
     }
   ],
