@@ -248,8 +248,8 @@ svg{display:block}
 
 /* ---------- season tiles ---------- */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);background:var(--surface)}
-.tile{padding:12px 6px 10px;text-align:center;border-inline-start:2px dashed var(--line-strong)}
-.tile:first-child{border-inline-start:0}
+.tile{padding:12px 2px 10px;text-align:center;border-inline-start:2px dashed var(--line-strong)}
+.tile:nth-child(4n+1){border-inline-start:0}.tile:nth-child(n+5){border-top:2px dashed var(--line-strong)}
 .tile b{display:block;font-family:var(--num);font-weight:700;font-size:23px;line-height:.9}
 .tile b.W{color:var(--win)}.tile b.L{color:var(--loss)}
 .tile b.na{font-family:var(--body);font-weight:500;font-size:15px;color:var(--muted);line-height:38px}
@@ -1166,7 +1166,8 @@ function teamSheet(id){
   const me=id===ME.id,h2h=gs.filter(mine),h2hDone=h2h.filter(played),nextVs=h2h.find(g=>!played(g)&&expiresAt(g)>Date.now());
   const avg=(n,d)=>d?(n/d).toFixed(1):"0.0";
   let html=`<div class="sheet-h">${rankBox(row,me)}<div><h3 class="fit" data-fit="38" data-min="24">${esc(me?CFG.team.displayName:heb(tm.name))}</h3><div class="sub">${row?.games?`מקום ${row.rank} · ${row.points} נק׳ · ${row.games} משחקים`:"עוד לא שיחקו העונה"}</div></div></div>
-    <div class="tiles"><div class="tile"><b>${row?.wins??0}</b><span>ניצחונות</span></div><div class="tile"><b>${row?.draws??0}</b><span>תיקו</span></div><div class="tile"><b>${row?.losses??0}</b><span>הפסדים</span></div><div class="tile"><b>${avg(row?.gf,row?.games)}</b><span>שערים למשחק</span></div></div>
+    <div class="tiles"><div class="tile"><b>${row?.wins??0}</b><span>ניצחונות</span></div><div class="tile"><b>${row?.draws??0}</b><span>תיקו</span></div><div class="tile"><b>${row?.losses??0}</b><span>הפסדים</span></div><div class="tile"><b>${avg(row?.gf,row?.games)}</b><span>שערים למשחק</span></div>
+      <div class="tile"><b>${row?.gf??0}</b><span>שערי זכות</span></div><div class="tile"><b>${row?.ga??0}</b><span>שערי חובה</span></div><div class="tile"><b dir="ltr">${row?.gd>0?"+":""}${row?.gd??0}</b><span>הפרש</span></div><div class="tile"><b>${avg(row?.ga,row?.games)}</b><span>ספיגות למשחק</span></div></div>
     <div class="formRow"><span>כושר אחרון</span>${formStrip(form)}</div>`;
   if(!me){ html+=`<div class="h3">מול ${esc(CFG.team.displayName)}</div>`;
     if(h2hDone.length) html+=`<div class="list">${h2hDone.slice().reverse().map(g=>ticket(g,0)).join("")}</div>`;
