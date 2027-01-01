@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 5
   },
-  "fetchedAt": "2027-01-01T12:53:21.827Z",
+  "fetchedAt": "2027-01-01T13:08:20.755Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8437,13 +8437,14 @@
         "home": {
           "pid": 7460,
           "name": "מכבי ע. קרית אתא",
-          "goals": null
+          "goals": 2
         },
         "away": {
           "pid": 4666,
           "name": "בני יהודה ת'א",
-          "goals": null
-        }
+          "goals": 5
+        },
+        "unofficial": true
       },
       {
         "id": "6b2dd2db89156e447b20ae53",
