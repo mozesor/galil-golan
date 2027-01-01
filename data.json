@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 5
   },
-  "fetchedAt": "2027-01-01T13:08:20.755Z",
+  "fetchedAt": "2027-01-01T15:35:43.424Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -8443,8 +8443,7 @@
           "pid": 4666,
           "name": "בני יהודה ת'א",
           "goals": 5
-        },
-        "unofficial": true
+        }
       },
       {
         "id": "6b2dd2db89156e447b20ae53",
