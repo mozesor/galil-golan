@@ -16,7 +16,7 @@
     "name": "ליגת ילדים ב' מפרץ",
     "currentRound": 5
   },
-  "fetchedAt": "2027-01-01T02:36:17.393Z",
+  "fetchedAt": "2027-01-01T12:53:21.827Z",
   "teams": [
     {
       "id": "68b5d99c1348fa686c13b83a",
@@ -1023,18 +1023,18 @@
       "id": "6acc331a9878872a9639eb37",
       "date": "2027-01-01T10:45:00.000Z",
       "round": 5,
-      "finished": false,
+      "finished": true,
       "home": {
         "id": "68b5d99c1348fa686c13b82d",
         "pid": 6751,
         "name": "הפועל עמק הירדן",
-        "goals": null
+        "goals": 1
       },
       "away": {
         "id": "68b5d99c1348fa686c13b7df",
         "pid": 7575,
         "name": "הפועל עירוני כרמיאל 2 צו פיוס",
-        "goals": null
+        "goals": 1
       }
     },
     {
@@ -4344,17 +4344,30 @@
       "rank": 3,
       "id": "68b5d99c1348fa686c13b7df",
       "name": "הפועל עירוני כרמיאל 2 צו פיוס",
-      "games": 6,
+      "games": 7,
       "wins": 5,
-      "draws": 1,
+      "draws": 2,
       "losses": 0,
-      "gf": 36,
-      "ga": 7,
+      "gf": 37,
+      "ga": 8,
       "gd": 29,
-      "points": 16
+      "points": 17
     },
     {
       "rank": 4,
+      "id": "68b5d99c1348fa686c13b82d",
+      "name": "הפועל עמק הירדן",
+      "games": 7,
+      "wins": 4,
+      "draws": 2,
+      "losses": 1,
+      "gf": 22,
+      "ga": 7,
+      "gd": 15,
+      "points": 14
+    },
+    {
+      "rank": 5,
       "id": "68b5d99c1348fa686c13b80c",
       "name": "ביתר נהריה 2 צו פיוס",
       "games": 7,
@@ -4364,19 +4377,6 @@
       "gf": 38,
       "ga": 15,
       "gd": 23,
-      "points": 13
-    },
-    {
-      "rank": 5,
-      "id": "68b5d99c1348fa686c13b82d",
-      "name": "הפועל עמק הירדן",
-      "games": 6,
-      "wins": 4,
-      "draws": 1,
-      "losses": 1,
-      "gf": 21,
-      "ga": 6,
-      "gd": 15,
       "points": 13
     },
     {
